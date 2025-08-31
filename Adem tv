@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>آدم تيڤي | Adam TV - بث قانوني وجدول مباريات</title>
+  <meta name="description" content="آدم تيڤي — جدول المباريات وروابط المشاهدة القانونية من المصادر الرسمية.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='128' height='128' viewBox='0 0 24 24'%3E%3Cpath fill='%23fff' d='M7 3l5 5l5-5l1.4 1.4L13.8 9H20a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h6.2L5.6 4.4z'/%3E%3C/svg%3E">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: { DEFAULT: '#0ea5e9', dark: '#0284c7' },
+            surface: '#0b1220'
+          }
+        }
+      },
+      darkMode: 'class'
+    };
+  </script>
+  <style>
+    /* تحسينات RTL صغيرة */
+    [dir="rtl"] .ltr { direction:ltr }
+  </style>
+</head>
+<body class="bg-slate-900 text-slate-100">
+  <!-- Navbar -->
+  <header class="sticky top-0 z-50 backdrop-blur bg-slate-900/70 border-b border-white/10">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center gap-4">
+      <div class="flex items-center gap-2">
+        <div class="size-9 grid place-items-center rounded bg-primary/20 border border-primary/30">
+          <span class="font-black text-primary">AT</span>
+        </div>
+        <div>
+          <h1 class="text-lg font-extrabold tracking-tight">آدم تيڤي</h1>
+          <p class="text-xs text-slate-400">بث قانوني • جدول مباريات</p>
+        </div>
+      </div>
+
+      <div class="ms-auto flex items-center gap-2">
+        <button id="themeToggle" class="px-3 py-1.5 rounded border border-white/10 hover:bg-white/5 text-sm">الوضع الداكن</button>
+        <a href="#about" class="px-3 py-1.5 rounded border border-white/10 hover:bg-white/5 text-sm">ما هو آدم تيڤي؟</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero / Search -->
+  <section class="max-w-6xl mx-auto px-4 py-8">
+    <div class="rounded-2xl border border-white/10 bg-gradient-to-br from-slate-900 to-slate-950 p-6 md:p-8">
+      <h2 class="text-2xl md:text-3xl font-extrabold mb-2">شاهد المباريات من <span class="text-primary">المصدر الرسمي</span></h2>
+      <p class="text-slate-400 mb-6">نوفّر لك جدول المباريات وروابط قانونية من القنوات الرسمية وشركاء البث.</p>
+
+      <div class="grid md:grid-cols-3 gap-3">
+        <input id="search" class="md:col-span-2 w-full px-4 py-3 rounded-lg bg-slate-800/60 border border-white/10 focus:outline-none focus:ring-2 focus:ring-primary/60" placeholder="ابحث عن فريق، بطولة، قناة…">
+        <select id="leagueFilter" class="w-full px-4 py-3 rounded-lg bg-slate-800/60 border border-white/10 focus:outline-none">
+          <option value="">كل البطولات</option>
+        </select>
+      </div>
+
+      <div class="mt-4 text-xs text-slate-400">
+        تلميح: نرفض أي مصدر غير قانوني. جميع الروابط هنا يجب أن تكون من مواقع رسمية أو قنوات بملكية الحقوق.
+      </div>
+    </div>
+  </section>
+
+  <!-- Matches -->
+  <section class="max-w-6xl mx-auto px-4 pb-10">
+    <div id="matches" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    <div id="emptyState" class="hidden text-center py-12 text-slate-400">لا توجد مباريات مطابقة لبحثك الآن.</div>
+  </section>
+
+  <!-- Player Modal -->
+  <div id="playerModal" class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-sm">
+    <div class="max-w-5xl mx-auto my-10 bg-slate-900 rounded-2xl border border-white/10 overflow-hidden">
+      <div class="flex items-center justify-between px-4 py-3 border-b border-white/10">
+        <div class="font-bold">مشاهدة عبر المصدر الرسمي</div>
+        <button id="closeModal" class="px-3 py-1.5 text-sm rounded border border-white/10 hover:bg-white/5">إغلاق</button>
+      </div>
+      <div class="aspect-video bg-black">
+        <iframe id="playerFrame" class="w-full h-full" src="" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+      </div>
+      <div class="p-4 text-sm text-slate-400">
+        ملاحظة: قد تتطلب بعض المصادر اشتراكاً مدفوعاً في بلدك. تأكد من الالتزام بجميع القوانين المحلية وحقوق البث.
+      </div>
+    </div>
+  </div>
+
+  <!-- About / Footer -->
+  <section id="about" class="max-w-6xl mx-auto px-4 pb-16">
+    <div class="rounded-2xl border border-white/10 p-6">
+      <h3 class="text-xl font-bold mb-2">ما هو آدم تيڤي؟</h3>
+      <p class="text-slate-300 mb-4">
+        منصة خفيفة لعرض جدول المباريات مع روابط قانونية للمشاهدة من القنوات الرسمية أو منصات تملك حقوق البث.
+        لا نستضيف أو نعيد بث أي محتوى. عند وجود مخالفة، يُحذف الرابط فوراً.
+      </p>
+      <ul class="list-disc pe-6 text-slate-300 space-y-1 text-sm">
+        <li>روابط رسمية فقط (يوتيوب الرسمي، تويتش الرسمي، مواقع الدوريات/القنوات المرخّصة).</li>
+        <li>سياسة إزالة المحتوى (DMCA) واحترام حقوق النشر.</li>
+        <li>دعم الوضع الداكن، بحث، فلترة بطولات.</li>
+      </ul>
+    </div>
+    <footer class="text-center text-slate-500 text-xs mt-6">
+      © <span id="year"></span> آدم تيڤي — Adam TV. جميع الحقوق محفوظة. المحتوى مملوك لأصحابه الأصليين.
+    </footer>
+  </section>
+
+  <script>
+    // ---- بيانات تجريبية: ضع روابط رسمية فقط ----
+    const DATA = [
+      {
+        id: 1,
+        league: "الدوري الإسباني",
+        kickoff: "2025-09-01T19:00:00Z",
+        home: "ريال مدريد",
+        away: "برشلونة",
+        // مثال: قناة يوتيوب رسمية أو موقع الدوري (ضع الرابط الرسمي الحقيقي)
+        sources: [
+          { name: "LaLiga Official", url: "https://www.laliga.com/en-GB/subscribe" },
+          { name: "YouTube (Official Highlights)", url: "https://www.youtube.com/@LaLiga" }
+        ],
+        note: "البث قد يتطلب اشتراكاً حسب المنطقة الجغرافية."
+      },
+      {
+        id: 2,
+        league: "دوري أبطال أوروبا",
+        kickoff: "2025-09-10T20:00:00Z",
+        home: "بايرن",
+        away: "ليفربول",
+        sources: [
+          { name: "UEFA.tv", url: "https://www.uefa.tv" },
+          { name: "BT Sport (UK)", url: "https://www.tntsports.co.uk" }
+        ],
+        note: "تحقق من توفر البث القانوني في بلدك."
+      },
+      {
+        id: 3,
+        league: "الدوري السعودي",
+        kickoff: "2025-09-05T18:30:00Z",
+        home: "الهلال",
+        away: "النصر",
+        sources: [
+          { name: "Shahid", url: "https://shahid.mbc.net" },
+          { name: "SSC", url: "https://ssc.sa" }
+        ],
+        note: "قد يتطلب اشتراك منصّة."
+      }
+    ];
+
+    // ---- تهيئة واجهة المستخدم ----
+    const matchesEl = document.getElementById('matches');
+    const emptyEl = document.getElementById('emptyState');
+    const leagueFilter = document.getElementById('leagueFilter');
+    const searchInput = document.getElementById('search');
+    const playerModal = document.getElementById('playerModal');
+    const playerFrame = document.getElementById('playerFrame');
+    const closeModal = document.getElementById('closeModal');
+
+    // تعبئة الفلاتر
+    const leagues = [...new Set(DATA.map(m => m.league))].sort();
+    leagues.forEach(l => {
+      const opt = document.createElement('option');
+      opt.value = l;
+      opt.textContent = l;
+      leagueFilter.appendChild(opt);
+    });
+
+    function formatLocal(dtISO) {
+      // عرض الوقت بالتوقيت المحلي للمستخدم
+      try {
+        const d = new Date(dtISO);
+        return new Intl.DateTimeFormat('ar', {
+          weekday: 'long', day: '2-digit', month: 'long',
+          hour: '2-digit', minute: '2-digit'
+        }).format(d);
+      } catch {
+        return dtISO;
+      }
+    }
+
+    function render(list) {
+      matchesEl.innerHTML = '';
+      if (!list.length) {
+        emptyEl.classList.remove('hidden');
+        return;
+      }
+      emptyEl.classList.add('hidden');
+
+      list.forEach(m => {
+        const card = document.createElement('div');
+        card.className = "rounded-2xl border border-white/10 bg-slate-900/60 p-4 flex flex-col gap-3";
+        const title = `${m.home} × ${m.away}`;
+        card.innerHTML = `
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <div class="text-sm text-slate-400">${m.league}</div>
+              <div class="text-lg font-bold">${title}</div>
+            </div>
+            <div class="text-xs px-2 py-1 rounded bg-primary/15 border border-primary/30 text-primary">${formatLocal(m.kickoff)}</div>
+          </div>
+
+          <div class="space-y-2">
+            ${m.sources.map((s, idx) => `
+              <button data-url="${s.url}" class="watchBtn w-full text-start px-3 py-2 rounded border border-white/10 hover:bg-white/5 transition">
+                🎬 <span class="font-medium">${s.name}</span>
+                <span class="ltr text-slate-400 text-xs ms-2">${s.url}</span>
+              </button>
+            `).join('')}
+          </div>
+
+          ${m.note ? `<div class="text-xs text-slate-400">ℹ️ ${m.note}</div>` : ''}
+
+          <div class="flex items-center justify-between text-xs text-slate-500">
+            <span>معرّف المباراة: ${m.id}</span>
+            <span>الالتزام بحقوق النشر شرط أساسي</span>
+          </div>
+        `;
+        matchesEl.appendChild(card);
+      });
+
+      // اربط أزرار المشاهدة
+      document.querySelectorAll('.watchBtn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const url = btn.getAttribute('data-url');
+          // فتح داخل مشغل (إن كان يسمح بالتضمين) وإلا فتح تبويب جديد
+          playerFrame.src = url;
+          playerModal.classList.remove('hidden');
+        });
+      });
+    }
+
+    function applyFilters() {
+      const q = searchInput.value.trim().toLowerCase();
+      const league = leagueFilter.value;
+      const filtered = DATA.filter(m => {
+        const hay = [m.league, m.home, m.away].join(' ').toLowerCase();
+        const okQ = q ? hay.includes(q) : true;
+        const okL = league ? m.league === league : true;
+        return okQ && okL;
+      });
+      render(filtered);
+    }
+
+    searchInput.addEventListener('input', applyFilters);
+    leagueFilter.addEventListener('change', applyFilters);
+
+    // Modal handlers
+    closeModal.addEventListener('click', () => {
+      playerModal.classList.add('hidden');
+      playerFrame.src = '';
+    });
+    playerModal.addEventListener('click', (e) => {
+      if (e.target === playerModal) {
+        closeModal.click();
+      }
+    });
+
+    // Theme toggle
+    const themeToggle = document.getElementById('themeToggle');
+    const root = document.documentElement;
+    function setTheme(mode) {
+      if (mode === 'dark') root.classList.add('dark');
+      else root.classList.remove('dark');
+      localStorage.setItem('theme', mode);
+      themeToggle.textContent = mode === 'dark' ? 'الوضع الفاتح' : 'الوضع الداكن';
+    }
+    themeToggle.addEventListener('click', () => {
+      const mode = root.classList.contains('dark') ? 'light' : 'dark';
+      setTheme(mode);
+    });
+    setTheme(localStorage.getItem('theme') || 'dark');
+
+    // أول عرض
+    render(DATA);
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
